@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrito - Moda Local</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <a class="encabezado-marca" href="index.html">Moda Local</a>
+    <a class="encabezado-carrito" href="carrito.html" aria-current="page">
+      Carrito
+      <span class="contador-carrito" id="contador-carrito" aria-live="polite">0</span>
+      <span class="solo-lector">artículos</span>
+    </a>
+  </header>
+
+  <main class="contenido">
+    <h1>Tu carrito</h1>
+
+    <div class="aviso" id="avisos-revision" role="status" hidden>
+      <ul id="lista-avisos"></ul>
+    </div>
+
+    <section id="carrito-con-prendas" hidden>
+      <ul class="lista-lineas" id="lista-lineas"></ul>
+
+      <div class="bloque-total">
+        <p class="total" aria-live="polite">Total: <span id="total-carrito">US$ 0,00</span></p>
+        <p class="nota-envio">El costo de envío se acuerda por WhatsApp.</p>
+      </div>
+
+      <p class="aviso aviso-pago">Pago solo en efectivo contra entrega. No aceptamos tarjetas.</p>
+
+      <div class="grupo-botones">
+        <a class="boton boton-ancho" href="finalizar.html">Finalizar compra</a>
+        <a class="boton boton-secundario boton-ancho" href="index.html">Seguir comprando</a>
+      </div>
+    </section>
+
+    <div class="mensaje-vacio" id="carrito-vacio" hidden>
+      <p>Tu carrito está vacío.</p>
+      <a class="boton" href="index.html">Ir al catálogo</a>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p><strong>Pago solo en efectivo al recibir tu pedido. No aceptamos tarjetas.</strong></p>
+    <p>WhatsApp de la tienda: <span id="whatsapp-pie">+503 7818-3594</span></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="datos/catalogo.js"></script>
+  <script src="js/utilidades.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/encabezado.js"></script>
+  <script src="js/pagina-carrito.js"></script>
+</body>
+</html>

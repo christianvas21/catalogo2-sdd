@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prenda - Moda Local</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <a class="encabezado-marca" href="index.html">Moda Local</a>
+    <a class="encabezado-carrito" href="carrito.html">
+      Carrito
+      <span class="contador-carrito" id="contador-carrito" aria-live="polite">0</span>
+      <span class="solo-lector">artículos</span>
+    </a>
+  </header>
+
+  <main class="contenido">
+    <a class="enlace-volver" href="index.html">← Volver al catálogo</a>
+
+    <article class="detalle" id="detalle" hidden>
+      <div id="contenedor-imagen"></div>
+
+      <div>
+        <h1 id="prenda-nombre"></h1>
+        <p class="precio detalle-precio" id="prenda-precio"></p>
+        <p id="prenda-agotada" hidden><span class="etiqueta-agotado">Agotado</span></p>
+        <p id="prenda-descripcion"></p>
+
+        <form id="formulario-agregar" novalidate>
+          <fieldset class="tallas">
+            <legend>Elige tu talla</legend>
+            <div class="opciones-talla" id="opciones-talla"></div>
+          </fieldset>
+
+          <label class="cantidad-etiqueta" for="cantidad">Cantidad</label>
+          <div class="cantidad">
+            <button class="cantidad-boton" type="button" id="cantidad-menos" aria-label="Quitar una unidad">−</button>
+            <input class="cantidad-campo" type="number" id="cantidad" min="1" max="10" value="1" inputmode="numeric">
+            <button class="cantidad-boton" type="button" id="cantidad-mas" aria-label="Agregar una unidad">+</button>
+          </div>
+
+          <div class="zona-agregar">
+            <button class="boton boton-ancho" type="submit" id="boton-agregar">Agregar al carrito</button>
+          </div>
+        </form>
+
+        <div id="zona-mensajes" aria-live="polite">
+          <p class="mensaje-error" id="mensaje-talla" hidden>Elige una talla antes de agregar al carrito.</p>
+          <div class="aviso aviso-exito" id="mensaje-agregado" hidden>
+            <p><strong>Agregado al carrito</strong></p>
+            <div class="grupo-botones">
+              <a class="boton" href="carrito.html">Ver carrito</a>
+              <a class="boton boton-secundario" href="index.html">Seguir comprando</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="mensaje-vacio" id="prenda-no-encontrada" hidden>
+      <h1>No encontramos esta prenda.</h1>
+      <p>Puede que ya no esté a la venta.</p>
+      <a class="boton" href="index.html">Ir al catálogo</a>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p><strong>Pago solo en efectivo al recibir tu pedido. No aceptamos tarjetas.</strong></p>
+    <p>WhatsApp de la tienda: <span id="whatsapp-pie">+503 7818-3594</span></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="datos/catalogo.js"></script>
+  <script src="js/utilidades.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/encabezado.js"></script>
+  <script src="js/pagina-prenda.js"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comprobaciones - Moda Local</title>
+  <style>
+    body { font-family: system-ui, sans-serif; font-size: 16px; margin: 1rem; line-height: 1.4; }
+    .ok { color: #15803d; }
+    .falla { color: #b91c1c; font-weight: 700; }
+    #resumen { font-size: 1.25rem; font-weight: 700; }
+    li { margin: 0.2rem 0; overflow-wrap: anywhere; }
+    pre { white-space: pre-wrap; background: #f1f5f9; padding: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Comprobaciones de Moda Local</h1>
+  <p>Esta página no está enlazada desde la tienda. Revisa las funciones de cálculo, formato,
+    carrito y mensaje de WhatsApp. Todo debe salir con ✔. No modifica tu carrito guardado.</p>
+  <p id="resumen">Revisando…</p>
+  <div id="resultados"></div>
+
+  <script src="js/config.js"></script>
+  <script src="datos/catalogo.js"></script>
+  <script src="js/utilidades.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/pedido.js"></script>
+  <script>
+    // ---------- Herramienta mínima de comprobación ----------
+    let totalComprobaciones = 0;
+    let totalFallas = 0;
+    let listaActual = null;
+
+    // Empieza un grupo de comprobaciones con un título.
+    function grupo(titulo) {
+      const encabezado = document.createElement("h2");
+      encabezado.textContent = titulo;
+      listaActual = document.createElement("ul");
+      document.getElementById("resultados").append(encabezado, listaActual);
+      console.log("— " + titulo);
+    }
+
+    // Compara el valor obtenido con el esperado y muestra ✔ o ✘.
+    function comprobar(descripcion, valorObtenido, valorEsperado) {
+      const obtenido = JSON.stringify(valorObtenido);
+      const esperado = JSON.stringify(valorEsperado);
+      const correcto = obtenido === esperado;
+      totalComprobaciones = totalComprobaciones + 1;
+      const elemento = document.createElement("li");
+      if (correcto) {
+        elemento.className = "ok";
+        elemento.textContent = "✔ " + descripcion;
+        console.log("✔ " + descripcion);
+      } else {
+        totalFallas = totalFallas + 1;
+        elemento.className = "falla";
+        elemento.textContent = "✘ " + descripcion + " — se obtuvo " + obtenido + ", se esperaba " + esperado;
+        console.error("✘ " + descripcion, "obtenido:", valorObtenido, "esperado:", valorEsperado);
+      }
+      listaActual.appendChild(elemento);
+    }
+
+    // Catálogo pequeño solo para las pruebas (así no dependen de los datos de la tienda).
+    const catalogoPrueba = [
+      { id: "camisa-lino-blanca", nombre: "Camisa de lino blanca", categoria: "camisas", precioCentavos: 2500,
+        descripcion: "x", foto: "", tallas: [ { nombre: "S", disponible: true }, { nombre: "M", disponible: true }, { nombre: "L", disponible: false } ] },
+      { id: "pantalon-jean-azul", nombre: "Pantalón jean azul", categoria: "pantalones", precioCentavos: 3050,
+        descripcion: "x", foto: "", tallas: [ { nombre: "32", disponible: true } ] },
+      { id: "jean-negro", nombre: "JEAN negro", categoria: "pantalones", precioCentavos: 3200,
+        descripcion: "x", foto: "img/prendas/jean-negro.webp", tallas: [ { nombre: "30", disponible: true } ] },
+      { id: "vestido-rojo", nombre: "Vestido rojo", categoria: "vestidos", precioCentavos: 5500,
+        descripcion: "x", foto: "", tallas: [ { nombre: "S", disponible: false }, { nombre: "M", disponible: false } ] }
+    ];
+    const camisa = catalogoPrueba[0];
+    const pantalon = catalogoPrueba[1];
+
+    // ---------- Historia 1: formato, búsqueda y catálogo ----------
+    grupo("Formato de precios");
+    comprobar("2500 → US$ 25,00", formatearPrecio(2500), "US$ 25,00");
+    comprobar("3050 → US$ 30,50", formatearPrecio(3050), "US$ 30,50");
+    comprobar("5 → US$ 0,05", formatearPrecio(5), "US$ 0,05");
+    comprobar("0 → US$ 0,00", formatearPrecio(0), "US$ 0,00");
+
+    grupo("Texto para la búsqueda");
+    comprobar("«Pantalón» → «pantalon»", normalizarTexto("Pantalón"), "pantalon");
+    comprobar("«  CHAQUETA de Algodón » → sin tildes ni mayúsculas", normalizarTexto("  CHAQUETA de Algodón "), "chaqueta de algodon");
+    comprobar("Solo espacios → vacío", normalizarTexto("   "), "");
+    comprobar("La ñ se convierte en n para comparar", normalizarTexto("Niño"), "nino");
+    comprobar("escaparHtml protege < > & \"", escaparHtml('<b>"A&B"</b>'), "&lt;b&gt;&quot;A&amp;B&quot;&lt;/b&gt;");
+
+    grupo("Prendas: agotado, imagen y búsqueda por id");
+    comprobar("Camisa con una talla agotada NO está agotada", estaAgotada(camisa), false);
+    comprobar("Vestido con todas las tallas agotadas SÍ está agotado", estaAgotada(catalogoPrueba[3]), true);
+    comprobar("Sin foto → ícono de la categoría", rutaImagen(camisa), "img/iconos/camisas.svg");
+    comprobar("Con foto → la foto", rutaImagen(catalogoPrueba[2]), "img/prendas/jean-negro.webp");
+    comprobar("buscarPrendaPorId encuentra la prenda", buscarPrendaPorId(catalogoPrueba, "pantalon-jean-azul").nombre, "Pantalón jean azul");
+    comprobar("buscarPrendaPorId con id inexistente → null", buscarPrendaPorId(catalogoPrueba, "no-existe"), null);
+
+    // Devuelve solo los ids de una lista de prendas (para comparar fácil).
+    function soloIds(prendas) {
+      return prendas.map(function (prenda) { return prenda.id; });
+    }
+
+    grupo("Filtro del catálogo");
+    comprobar("Todas y sin búsqueda → las 4", filtrarPrendas(catalogoPrueba, "todas", "").length, 4);
+    comprobar("Búsqueda «jean» sin importar mayúsculas", soloIds(filtrarPrendas(catalogoPrueba, "todas", "jean")), ["pantalon-jean-azul", "jean-negro"]);
+    comprobar("Búsqueda «pantalon» sin tilde encuentra «Pantalón»", soloIds(filtrarPrendas(catalogoPrueba, "todas", "pantalon")), ["pantalon-jean-azul"]);
+    comprobar("Categoría «vestidos»", soloIds(filtrarPrendas(catalogoPrueba, "vestidos", "")), ["vestido-rojo"]);
+    comprobar("Categoría + búsqueda combinadas", soloIds(filtrarPrendas(catalogoPrueba, "pantalones", "negro")), ["jean-negro"]);
+    comprobar("Sin resultados (camisa en pantalones)", filtrarPrendas(catalogoPrueba, "pantalones", "camisa").length, 0);
+    comprobar("Búsqueda con solo espacios = sin filtro", filtrarPrendas(catalogoPrueba, "todas", "    ").length, 4);
+    comprobar("El catálogo de la tienda tiene al menos 3 prendas por categoría", CATEGORIAS.every(function (categoria) {
+      return filtrarPrendas(CATALOGO, categoria.id, "").length >= 3;
+    }), true);
+    comprobar("Los ids del catálogo de la tienda no se repiten", new Set(soloIds(CATALOGO)).size, CATALOGO.length);
+
+    // ---------- Historia 2: carrito ----------
+    grupo("Cantidades");
+    comprobar("0 → 1", ajustarCantidad(0), 1);
+    comprobar("-3 → 1", ajustarCantidad(-3), 1);
+    comprobar("«abc» → 1", ajustarCantidad("abc"), 1);
+    comprobar("vacío → 1", ajustarCantidad(""), 1);
+    comprobar("25 → 10", ajustarCantidad(25), 10);
+    comprobar("«4» → 4", ajustarCantidad("4"), 4);
+
+    grupo("Operaciones del carrito");
+    let lineas = [];
+    lineas = agregarLinea(lineas, camisa, "M", 2);
+    comprobar("Agregar camisa M × 2", lineas, [{ idPrenda: "camisa-lino-blanca", talla: "M", cantidad: 2, precioCentavos: 2500 }]);
+    lineas = agregarLinea(lineas, camisa, "M", 1);
+    comprobar("Misma prenda y talla se suma en la misma línea", [lineas.length, lineas[0].cantidad], [1, 3]);
+    lineas = agregarLinea(lineas, camisa, "S", 1);
+    comprobar("Otra talla crea una línea separada", lineas.length, 2);
+    comprobar("Tope de 10 al sumar", agregarLinea(lineas, camisa, "M", 9)[0].cantidad, 10);
+    const antes = JSON.stringify(lineas);
+    cambiarCantidad(lineas, "camisa-lino-blanca", "M", 7);
+    comprobar("Las operaciones no modifican la lista original", JSON.stringify(lineas), antes);
+    comprobar("cambiarCantidad a 0 → 1", cambiarCantidad(lineas, "camisa-lino-blanca", "M", 0)[0].cantidad, 1);
+    comprobar("cambiarCantidad a 15 → 10", cambiarCantidad(lineas, "camisa-lino-blanca", "M", 15)[0].cantidad, 10);
+    comprobar("quitarLinea quita solo esa talla", quitarLinea(lineas, "camisa-lino-blanca", "M").map(function (l) { return l.talla; }), ["S"]);
+
+    grupo("Totales en centavos");
+    const lineasTotales = [
+      { idPrenda: "a", talla: "M", cantidad: 3, precioCentavos: 10 },   // 0,10 × 3
+      { idPrenda: "b", talla: "M", cantidad: 1, precioCentavos: 20 },   // 0,20
+      { idPrenda: "c", talla: "M", cantidad: 2, precioCentavos: 1999 }  // 19,99 × 2
+    ];
+    comprobar("Subtotal 1999 × 2 = 3998", calcularSubtotal(lineasTotales[2]), 3998);
+    comprobar("Total exacto sin errores de decimales = 4048", calcularTotal(lineasTotales), 4048);
+    comprobar("Total formateado", formatearPrecio(calcularTotal(lineasTotales)), "US$ 40,48");
+    comprobar("Artículos = 6", contarArticulos(lineasTotales), 6);
+    comprobar("Carrito vacío: total 0 y 0 artículos", [calcularTotal([]), contarArticulos([])], [0, 0]);
+
+    grupo("Revisión del carrito contra el catálogo");
+    const revision = revisarContraCatalogo([
+      { idPrenda: "camisa-lino-blanca", talla: "M", cantidad: 1, precioCentavos: 2000 },  // precio cambió
+      { idPrenda: "no-existe", talla: "M", cantidad: 1, precioCentavos: 1000 },          // ya no existe
+      { idPrenda: "camisa-lino-blanca", talla: "L", cantidad: 1, precioCentavos: 2500 },  // talla agotada
+      { idPrenda: "pantalon-jean-azul", talla: "40", cantidad: 1, precioCentavos: 3050 }, // talla inexistente
+      { idPrenda: "pantalon-jean-azul", talla: "32", cantidad: 99, precioCentavos: 3050 },// cantidad dañada
+      { talla: "M", cantidad: 1 }                                                          // sin idPrenda
+    ], catalogoPrueba);
+    comprobar("Quedan 2 líneas válidas", revision.lineas.length, 2);
+    comprobar("Precio actualizado al del catálogo", revision.lineas[0].precioCentavos, 2500);
+    comprobar("Cantidad dañada ajustada a 10", revision.lineas[1].cantidad, 10);
+    comprobar("Avisos en español", revision.avisos, [
+      "El precio de «Camisa de lino blanca» cambió a US$ 25,00.",
+      "«no-existe» ya no está disponible y se quitó de tu carrito.",
+      "«Camisa de lino blanca» en talla L se agotó y se quitó de tu carrito.",
+      "«Pantalón jean azul» en talla 40 se agotó y se quitó de tu carrito."
+    ]);
+
+    // ---------- Historia 3: pedido y WhatsApp ----------
+    grupo("Validación de datos de entrega");
+    const datosValidos = { nombre: "María Peña", telefono: "7000-1234", direccion: "Calle El Mirador #12", ciudadBarrio: "Santa Tecla", referencias: "" };
+    comprobar("Datos válidos sin referencias → sin errores", validarDatosEntrega(datosValidos), {});
+    comprobar("Todo vacío → 4 errores", Object.keys(validarDatosEntrega({ nombre: "", telefono: "", direccion: "", ciudadBarrio: "", referencias: "" })), ["nombre", "telefono", "direccion", "ciudadBarrio"]);
+    comprobar("Solo espacios cuenta como vacío", Object.keys(validarDatosEntrega({ nombre: "   ", telefono: "7000-1234", direccion: " ", ciudadBarrio: "  " })), ["nombre", "direccion", "ciudadBarrio"]);
+    comprobar("Mensaje de error del nombre", validarDatosEntrega({ telefono: "70001234", direccion: "a", ciudadBarrio: "b" }).nombre, "Escribe tu nombre.");
+    comprobar("Teléfono «7000-1234» válido", esTelefonoValido("7000-1234"), true);
+    comprobar("Teléfono «+503 7000 1234» válido", esTelefonoValido("+503 7000 1234"), true);
+    comprobar("Teléfono «+503 7000-1234» válido", esTelefonoValido("+503 7000-1234"), true);
+    comprobar("Teléfono «123» no válido (pocos dígitos)", esTelefonoValido("123"), false);
+    comprobar("Teléfono «12345» no válido", esTelefonoValido("12345"), false);
+    comprobar("Teléfono «12ab» no válido", esTelefonoValido("12ab"), false);
+    comprobar("Teléfono «abc1234567» no válido", esTelefonoValido("abc1234567"), false);
+    comprobar("Teléfono «1+2345678» no válido (+ en medio)", esTelefonoValido("1+2345678"), false);
+    comprobar("Teléfono de 16 dígitos no válido", esTelefonoValido("1234567890123456"), false);
+
+    grupo("Mensaje de WhatsApp");
+    const lineasEjemplo = [
+      { idPrenda: "camisa-lino-blanca", talla: "M", cantidad: 2, precioCentavos: 2500 },
+      { idPrenda: "pantalon-jean-azul", talla: "32", cantidad: 1, precioCentavos: 3050 }
+    ];
+    const datosEjemplo = {
+      nombre: "  María Peña ", telefono: "7000-1234", direccion: "Calle El Mirador #12",
+      ciudadBarrio: "Santa Tecla", referencias: "casa azul junto a la tienda"
+    };
+    // Texto idéntico al ejemplo de specs/001-tienda-moda-local/contracts/mensaje-whatsapp.md
+    const mensajeEsperado = [
+      "*Nuevo pedido - Moda Local*",
+      "",
+      "*Prendas:*",
+      "• Camisa de lino blanca | Talla: M | Cantidad: 2 | Precio: US$ 25,00 | Subtotal: US$ 50,00",
+      "• Pantalón jean azul | Talla: 32 | Cantidad: 1 | Precio: US$ 30,50 | Subtotal: US$ 30,50",
+      "",
+      "*Total de prendas: US$ 80,50*",
+      "El costo de envío se acuerda por WhatsApp.",
+      "",
+      "*Datos de entrega:*",
+      "Nombre: María Peña",
+      "Teléfono: 7000-1234",
+      "Dirección: Calle El Mirador #12",
+      "Ciudad o barrio: Santa Tecla",
+      "Referencias: casa azul junto a la tienda",
+      "",
+      "*Forma de pago: efectivo contra entrega* (no se aceptan tarjetas)"
+    ].join("\n");
+    const mensaje = armarMensajePedido(lineasEjemplo, catalogoPrueba, datosEjemplo);
+    comprobar("Mensaje igual al ejemplo del contrato", mensaje, mensajeEsperado);
+    const sinReferencias = armarMensajePedido(lineasEjemplo, catalogoPrueba, Object.assign({}, datosEjemplo, { referencias: "   " }));
+    comprobar("Sin referencias → no aparece la línea «Referencias»", sinReferencias.includes("Referencias:"), false);
+    const conAsteriscos = armarMensajePedido(lineasEjemplo, catalogoPrueba, Object.assign({}, datosEjemplo, { nombre: "*Ana* Muñoz" }));
+    comprobar("Se quitan los asteriscos de los datos de la persona", conAsteriscos.includes("Nombre: Ana Muñoz\n"), true);
+    comprobar("El total del mensaje es igual a calcularTotal", mensaje.includes("*Total de prendas: " + formatearPrecio(calcularTotal(lineasEjemplo)) + "*"), true);
+
+    grupo("Enlace de WhatsApp");
+    const enlace = armarEnlaceWhatsapp(mensaje);
+    comprobar("Empieza con https://wa.me/50378183594?text=", enlace.startsWith("https://wa.me/50378183594?text="), true);
+    comprobar("Al decodificarlo vuelve al mensaje original (tildes, ñ, # y saltos intactos)", decodeURIComponent(enlace.split("?text=")[1]), mensaje);
+    comprobar("No contiene espacios ni saltos sin codificar", /[\s#]/.test(enlace), false);
+
+    // ---------- Rendimiento (SC-007) ----------
+    grupo("Rendimiento con 200 prendas");
+    const catalogoGrande = [];
+    for (let numero = 0; numero < 200; numero++) {
+      const base = CATALOGO[numero % CATALOGO.length];
+      catalogoGrande.push(Object.assign({}, base, { id: base.id + "-" + numero, nombre: base.nombre + " " + numero }));
+    }
+    const inicio = performance.now();
+    for (let repeticion = 0; repeticion < 10; repeticion++) {
+      filtrarPrendas(catalogoGrande, "todas", "jean");
+      filtrarPrendas(catalogoGrande, "camisas", "lino");
+    }
+    const milisegundos = (performance.now() - inicio) / 20;
+    comprobar("Filtrar 200 prendas tarda menos de 1 segundo (tardó " + milisegundos.toFixed(2) + " ms)", milisegundos < 1000, true);
+
+    // ---------- Resumen ----------
+    const resumen = document.getElementById("resumen");
+    if (totalFallas === 0) {
+      resumen.className = "ok";
+      resumen.textContent = "✔ " + totalComprobaciones + " comprobaciones correctas.";
+    } else {
+      resumen.className = "falla";
+      resumen.textContent = "✘ " + totalFallas + " de " + totalComprobaciones + " comprobaciones fallaron.";
+    }
+    document.title = (totalFallas === 0 ? "✔ " : "✘ ") + document.title;
+  </script>
+</body>
+</html>

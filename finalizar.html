@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finalizar compra - Moda Local</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <a class="encabezado-marca" href="index.html">Moda Local</a>
+    <a class="encabezado-carrito" href="carrito.html">
+      Carrito
+      <span class="contador-carrito" id="contador-carrito" aria-live="polite">0</span>
+      <span class="solo-lector">artículos</span>
+    </a>
+  </header>
+
+  <main class="contenido">
+    <h1 id="titulo-pagina">Finalizar compra</h1>
+
+    <!-- Carrito vacío al entrar: no se puede finalizar -->
+    <div class="mensaje-vacio" id="sin-prendas" hidden>
+      <p>No hay prendas en tu carrito para finalizar la compra.</p>
+      <a class="boton" href="index.html">Ir al catálogo</a>
+    </div>
+
+    <!-- Formulario del pedido -->
+    <div class="pagina-finalizar" id="seccion-formulario" hidden>
+      <section>
+        <div class="aviso" id="avisos-revision" role="status" hidden>
+          <ul id="lista-avisos"></ul>
+        </div>
+
+        <div class="resumen">
+          <h2>Resumen del pedido</h2>
+          <ul id="resumen-lineas"></ul>
+          <p class="total">Total: <span id="resumen-total">US$ 0,00</span></p>
+          <p class="nota-envio">El costo de envío se acuerda por WhatsApp.</p>
+          <a class="enlace-volver" href="carrito.html">Cambiar mi carrito</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Datos de entrega</h2>
+        <form class="formulario" id="formulario-pedido" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input class="campo-texto" type="text" id="nombre" name="nombre" autocomplete="name" aria-describedby="error-nombre">
+            <p class="mensaje-error" id="error-nombre" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input class="campo-texto" type="tel" id="telefono" name="telefono" inputmode="tel" autocomplete="tel" placeholder="Por ejemplo: 7000-1234" aria-describedby="error-telefono">
+            <p class="mensaje-error" id="error-telefono" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="direccion">Dirección</label>
+            <input class="campo-texto" type="text" id="direccion" name="direccion" autocomplete="street-address" placeholder="Calle, número de casa" aria-describedby="error-direccion">
+            <p class="mensaje-error" id="error-direccion" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="ciudadBarrio">Ciudad o barrio</label>
+            <input class="campo-texto" type="text" id="ciudadBarrio" name="ciudadBarrio" autocomplete="address-level2" aria-describedby="error-ciudadBarrio">
+            <p class="mensaje-error" id="error-ciudadBarrio" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="referencias">Referencias <span class="campo-ayuda">(opcional)</span></label>
+            <input class="campo-texto" type="text" id="referencias" name="referencias" placeholder="Por ejemplo: casa azul junto a la tienda">
+          </div>
+
+          <p class="aviso aviso-pago">Pagas en efectivo al recibir tu pedido. No aceptamos tarjetas.</p>
+
+          <button class="boton boton-ancho" type="submit">Enviar pedido por WhatsApp</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Confirmación (reemplaza al formulario después de enviar) -->
+    <section class="confirmacion" id="seccion-confirmacion" tabindex="-1" hidden>
+      <h2>¡Ya casi! Envía el mensaje en WhatsApp</h2>
+      <p>Te llevamos a WhatsApp. Tu pedido queda listo cuando envíes el mensaje. La tienda te
+        contactará para confirmar la entrega y el costo de envío.</p>
+      <p><strong>Pagarás en efectivo al recibir; no aceptamos tarjetas.</strong></p>
+      <p>¿No se abrió WhatsApp o lo cerraste sin enviar?
+        <a id="enlace-whatsapp" href="#" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a></p>
+
+      <div class="grupo-botones" id="acciones-confirmacion">
+        <button class="boton" type="button" id="boton-vaciar">Vaciar carrito</button>
+        <a class="boton boton-secundario" href="index.html">Volver al catálogo</a>
+      </div>
+
+      <div id="carrito-vaciado" role="status" hidden>
+        <p><strong>Tu carrito quedó vacío.</strong></p>
+        <a class="boton" href="index.html">Ir al catálogo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><strong>Pago solo en efectivo al recibir tu pedido. No aceptamos tarjetas.</strong></p>
+    <p>WhatsApp de la tienda: <span id="whatsapp-pie">+503 7818-3594</span></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="datos/catalogo.js"></script>
+  <script src="js/utilidades.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/encabezado.js"></script>
+  <script src="js/pedido.js"></script>
+  <script src="js/pagina-finalizar.js"></script>
+</body>
+</html>

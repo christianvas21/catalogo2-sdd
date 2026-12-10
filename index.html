@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moda Local - Catálogo de ropa</title>
+  <meta name="description" content="Moda Local: camisas, pantalones, vestidos, chaquetas y zapatos. Pedidos por WhatsApp y pago en efectivo contra entrega.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <a class="encabezado-marca" href="index.html">Moda Local</a>
+    <a class="encabezado-carrito" href="carrito.html">
+      Carrito
+      <span class="contador-carrito" id="contador-carrito" aria-live="polite">0</span>
+      <span class="solo-lector">artículos</span>
+    </a>
+  </header>
+
+  <main class="contenido">
+    <h1>Catálogo</h1>
+
+    <div class="buscador">
+      <label for="buscador">Buscar prendas</label>
+      <input class="campo-texto" type="search" id="buscador" placeholder="Por ejemplo: jean, vestido, tenis" autocomplete="off">
+    </div>
+
+    <nav class="categorias" id="categorias" aria-label="Categorías"></nav>
+
+    <ul class="cuadricula" id="cuadricula" aria-label="Prendas"></ul>
+
+    <div class="mensaje-vacio" id="sin-resultados" aria-live="polite" hidden>
+      <p>No encontramos prendas que coincidan con tu búsqueda.</p>
+      <button class="boton" type="button" id="ver-todas">Ver todas las prendas</button>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p><strong>Pago solo en efectivo al recibir tu pedido. No aceptamos tarjetas.</strong></p>
+    <p>WhatsApp de la tienda: <span id="whatsapp-pie">+503 7818-3594</span></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="datos/catalogo.js"></script>
+  <script src="js/utilidades.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/encabezado.js"></script>
+  <script src="js/pagina-catalogo.js"></script>
+</body>
+</html>

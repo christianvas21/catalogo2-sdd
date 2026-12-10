@@ -1,0 +1,662 @@
+/* Estilos de Moda Local.
+   Primero el celular: todo lo de arriba es para pantallas de 360 px.
+   Al final, @media (min-width: ...) agrega columnas para pantallas más grandes. */
+
+/* ---------- Colores y medidas que se repiten ---------- */
+:root {
+  --color-texto: #1e293b;
+  --color-texto-suave: #475569;
+  --color-fondo: #f8fafc;
+  --color-tarjeta: #ffffff;
+  --color-borde: #cbd5e1;
+  --color-principal: #9d174d;        /* botones y enlaces principales */
+  --color-principal-oscuro: #831843;
+  --color-principal-claro: #fce7f3;
+  --color-error: #b91c1c;
+  --color-aviso-fondo: #fef9c3;
+  --color-aviso-borde: #ca8a04;
+  --color-exito-fondo: #dcfce7;
+  --color-exito-borde: #15803d;
+  --tamano-tocable: 44px;            /* medida mínima de todo lo que se toca */
+  --radio: 10px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* 16 px */
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  overflow-wrap: break-word;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-principal);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+/* Para elementos que se esconden con el atributo hidden. */
+[hidden] {
+  display: none !important;
+}
+
+/* Contorno visible al navegar con el teclado. */
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Texto solo para lectores de pantalla. */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.contenido {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-principal);
+  color: #ffffff;
+}
+
+.encabezado-marca {
+  display: flex;
+  align-items: center;
+  min-height: var(--tamano-tocable);
+  color: #ffffff;
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.encabezado-carrito {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--tamano-tocable);
+  padding: 0 0.75rem;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contador-carrito {
+  min-width: 1.75rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--color-principal);
+  text-align: center;
+  font-weight: 700;
+}
+
+/* ---------- Pie de página con el aviso fijo de pago ---------- */
+.pie {
+  padding: 1rem;
+  background: var(--color-texto);
+  color: #ffffff;
+  text-align: center;
+}
+
+.pie p {
+  margin: 0.25rem 0;
+}
+
+/* ---------- Botones y enlaces con forma de botón ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tamano-tocable);
+  min-width: var(--tamano-tocable);
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-principal);
+  border-radius: var(--radio);
+  background: var(--color-principal);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--color-principal-oscuro);
+}
+
+.boton:disabled {
+  border-color: var(--color-borde);
+  background: var(--color-borde);
+  color: var(--color-texto-suave);
+  cursor: not-allowed;
+}
+
+.boton-secundario {
+  background: #ffffff;
+  color: var(--color-principal);
+}
+
+.boton-secundario:hover {
+  background: var(--color-principal-claro);
+}
+
+.boton-ancho {
+  width: 100%;
+}
+
+.grupo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* ---------- Etiqueta "Agotado" ---------- */
+.etiqueta-agotado {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  background: var(--color-texto);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ---------- Avisos (pago, envío, cambios en el carrito) ---------- */
+.aviso {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 5px solid var(--color-aviso-borde);
+  border-radius: var(--radio);
+  background: var(--color-aviso-fondo);
+}
+
+.aviso ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.aviso-pago {
+  border-left-color: var(--color-principal);
+  background: var(--color-principal-claro);
+  font-weight: 600;
+}
+
+.aviso-exito {
+  border-left-color: var(--color-exito-borde);
+  background: var(--color-exito-fondo);
+}
+
+.mensaje-vacio {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* ---------- Catálogo: buscador ---------- */
+.buscador label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.campo-texto {
+  width: 100%;
+  min-height: var(--tamano-tocable);
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: #ffffff;
+  color: var(--color-texto);
+  font: inherit;
+  font-size: 1rem; /* 16 px: evita que el celular haga zoom al escribir */
+}
+
+.campo-texto:focus {
+  border-color: var(--color-principal);
+}
+
+/* ---------- Catálogo: fila de categorías ---------- */
+/* La fila se desliza de lado dentro de sí misma; la página no se desplaza. */
+.categorias {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem -1rem;
+  padding: 0.25rem 1rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.boton-categoria {
+  flex: 0 0 auto;
+  min-height: var(--tamano-tocable);
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-principal);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--color-principal);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton-categoria[aria-pressed="true"] {
+  background: var(--color-principal);
+  color: #ffffff;
+}
+
+/* ---------- Catálogo: cuadrícula de prendas ---------- */
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-tarjeta);
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.tarjeta:hover {
+  border-color: var(--color-principal);
+}
+
+.tarjeta-imagen {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #e2e8f0;
+}
+
+.tarjeta-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+
+.tarjeta-nombre {
+  font-weight: 600;
+}
+
+.tarjeta-agotada .tarjeta-imagen {
+  opacity: 0.5;
+}
+
+.precio {
+  font-weight: 700;
+  color: var(--color-principal);
+}
+
+/* ---------- Detalle de prenda ---------- */
+.detalle {
+  display: grid;
+  gap: 1rem;
+}
+
+.detalle-imagen {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radio);
+  background: #e2e8f0;
+}
+
+.detalle-precio {
+  font-size: 1.5rem;
+}
+
+.enlace-volver {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tamano-tocable);
+  margin-bottom: 0.5rem;
+}
+
+/* Grupo de tallas: cada talla es un botón de radio real con forma de botón. */
+.tallas {
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+}
+
+.tallas legend {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.opciones-talla {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.opcion-talla input {
+  /* El círculo del radio se esconde, pero sigue funcionando con teclado y lector de pantalla. */
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.opcion-talla span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tamano-tocable);
+  min-height: var(--tamano-tocable);
+  padding: 0 0.75rem;
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.opcion-talla input:checked + span {
+  border-color: var(--color-principal);
+  background: var(--color-principal);
+  color: #ffffff;
+}
+
+.opcion-talla input:focus-visible + span {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Talla agotada: tachada, apagada y sin poder elegirse. */
+.opcion-talla input:disabled + span {
+  border-style: dashed;
+  background: #f1f5f9;
+  color: #94a3b8;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* Selector de cantidad: botón − , número y botón + */
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.cantidad-etiqueta {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.cantidad-boton {
+  width: var(--tamano-tocable);
+  height: var(--tamano-tocable);
+  border: 2px solid var(--color-principal);
+  border-radius: var(--radio);
+  background: #ffffff;
+  color: var(--color-principal);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cantidad-campo {
+  width: 3.5rem;
+  height: var(--tamano-tocable);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+  font: inherit;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.zona-agregar {
+  margin-top: 1rem;
+}
+
+.mensaje-error {
+  margin: 0.5rem 0 0;
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+/* ---------- Carrito ---------- */
+.lista-lineas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linea {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.linea-imagen {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #e2e8f0;
+}
+
+.linea-info p {
+  margin: 0;
+}
+
+.linea-nombre {
+  font-weight: 600;
+}
+
+.linea-controles {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.linea-subtotal {
+  font-weight: 700;
+}
+
+.boton-quitar {
+  min-height: var(--tamano-tocable);
+  padding: 0 0.75rem;
+  border: 2px solid var(--color-error);
+  border-radius: var(--radio);
+  background: #ffffff;
+  color: var(--color-error);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bloque-total {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radio);
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+}
+
+.total {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.nota-envio {
+  margin: 0.25rem 0 0;
+  color: var(--color-texto-suave);
+}
+
+/* ---------- Finalizar compra ---------- */
+.resumen {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-tarjeta);
+}
+
+.resumen ul {
+  margin: 0 0 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.campo-ayuda {
+  font-weight: 400;
+  color: var(--color-texto-suave);
+}
+
+.campo-texto[aria-invalid="true"] {
+  border-color: var(--color-error);
+  background: #fef2f2;
+}
+
+.confirmacion {
+  padding: 1rem;
+  border: 2px solid var(--color-exito-borde);
+  border-radius: var(--radio);
+  background: var(--color-exito-fondo);
+}
+
+.confirmacion p {
+  margin: 0.5rem 0;
+}
+
+/* ---------- Pantallas medianas (tablet) ---------- */
+@media (min-width: 600px) {
+  .cuadricula {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .categorias {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    flex-wrap: wrap;
+  }
+
+  .linea {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .linea-imagen {
+    width: 96px;
+    height: 96px;
+  }
+
+  .linea-controles {
+    grid-column: auto;
+    justify-content: flex-end;
+  }
+
+  .boton-ancho {
+    width: auto;
+  }
+}
+
+/* ---------- Pantallas grandes (escritorio) ---------- */
+@media (min-width: 960px) {
+  .cuadricula {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .detalle {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .pagina-finalizar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
