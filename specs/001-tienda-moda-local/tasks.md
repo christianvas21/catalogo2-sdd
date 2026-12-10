@@ -136,6 +136,7 @@ separado.
 - [X] T038 Prueba de rendimiento en `pruebas.html`: generar un catálogo temporal de 200 prendas en memoria y medir con `performance.now()` que `filtrarPrendas` tarda < 1 s (en la práctica < 5 ms) (SC-007)
 - [X] T039 [P] Repasar comentarios y nombres en `js/*.js` y `datos/catalogo.js` para quien aprende (Principio IV): cada función con un comentario corto de qué hace, sin código muerto ni `console.log` sobrantes
 - [X] T040 Verificar que todas las rutas de `index.html`, `prenda.html`, `carrito.html`, `finalizar.html`, `pruebas.html` y `datos/catalogo.js` son relativas (ninguna empieza con `/` ni usa recursos externos) y que la tienda funciona abriendo `index.html` directamente con `file://` (research.md §2, §10)
+- [X] T042 [P] Cambiar el color principal a beige en `css/estilos.css` (FR-023, FR-024, plan.md → *Paleta de color*): actualizar las variables `--color-principal`, `--color-principal-oscuro` y `--color-principal-claro`; agregar `--color-sobre-principal` (texto sobre beige) y `--color-principal-texto` (enlaces, precios y bordes sobre blanco); cambiar el texto blanco del encabezado, botones, categoría activa y talla elegida por `--color-sobre-principal`; verificar contrastes ≥ 4,5:1 (texto) y ≥ 3:1 (bordes) y que no quede el color vino anterior (SC-008)
 - [ ] T041 Ejecutar quickstart.md completo (secciones 0 a 4, "Agregar fotos reales" con una foto de prueba en `img/prendas/` y su vuelta al ícono si la ruta falla, y "Publicar en GitHub Pages" con `.nojekyll` en la raíz) y corregir lo que falle
 
 ---

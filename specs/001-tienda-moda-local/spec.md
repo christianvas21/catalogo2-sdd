@@ -17,6 +17,7 @@
 - Q: ¿Qué debe ver el cliente cuando una talla de una prenda está agotada? → A: La talla aparece tachada y no se puede elegir; si todas están agotadas, la prenda se muestra con la etiqueta "Agotado" y no se puede agregar al carrito.
 - Q: ¿Cómo se debe ver la página principal del catálogo cuando el cliente no ha elegido ninguna categoría? → A: Fila de botones de categoría arriba ("Todas" primero, luego las cinco categorías) y debajo una sola cuadrícula de prendas; "Todas" está activa por defecto.
 - Q: ¿A qué número de WhatsApp deben llegar los pedidos de la tienda? → A: +503 7818-3594.
+- Q: ¿Cuál es el color principal de la tienda? → A: Beige (cambio pedido el 2026-12-10; reemplaza al color vino anterior). Lo que se escribe encima del beige va en marrón oscuro, no en blanco, para que se lea bien.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -42,6 +43,7 @@ se debe ver la información completa de la prenda sin necesidad del carrito.
 5. **Given** la búsqueda no encuentra nada, **When** se muestran los resultados, **Then** aparece un mensaje en español que lo indica y una forma de limpiar la búsqueda y el filtro.
 6. **Given** la persona toca una prenda, **When** se abre su detalle, **Then** ve nombre, foto, precio en dólares, descripción y sus tallas, con las agotadas tachadas y sin poder elegirse.
 7. **Given** una prenda tiene todas sus tallas agotadas, **When** aparece en el catálogo o en su detalle, **Then** se muestra con la etiqueta "Agotado" y el botón "Agregar al carrito" está desactivado.
+8. **Given** la persona abre cualquier página de la tienda, **When** mira el encabezado, los botones principales, el botón de categoría activo y la talla elegida, **Then** todos usan el color principal beige, con su texto en marrón oscuro que se lee con facilidad.
 
 ---
 
@@ -148,6 +150,11 @@ WhatsApp con el mensaje del pedido completo y correcto dirigido al número de la
 - **FR-021**: La tienda DEBE informar de manera visible que el pago es solo en efectivo, contra entrega, y que no se aceptan tarjetas, al menos en: el carrito, la pantalla de finalizar compra (junto al botón de confirmar) y la confirmación final; además, en un lugar fijo de la tienda (por ejemplo, el pie de página o el encabezado).
 - **FR-022**: La tienda NO DEBE ofrecer ninguna opción de pago en línea ni pedir datos de tarjeta.
 
+**Apariencia**
+
+- **FR-023**: El color principal de la tienda DEBE ser beige y DEBE usarse de forma consistente en todas las páginas en: el fondo del encabezado, los botones principales, el botón de categoría activo y la talla elegida. Los avisos de pago usan un beige más claro.
+- **FR-024**: El texto y los íconos que van sobre el beige DEBEN ir en un tono oscuro (marrón oscuro) con un contraste de al menos 4,5:1. Los enlaces, precios y bordes de botones sobre fondo blanco DEBEN usar un tono tostado más oscuro del beige con contraste de al menos 4,5:1 para texto y 3:1 para bordes.
+
 ### Key Entities
 
 - **Categoría**: grupo de prendas. Valores fijos: Camisas, Pantalones, Vestidos, Chaquetas, Zapatos.
@@ -169,6 +176,7 @@ WhatsApp con el mensaje del pedido completo y correcto dirigido al número de la
 - **SC-005**: En una prueba con al menos 5 personas, todas responden correctamente "¿cómo se paga?" (efectivo al recibir, sin tarjeta) después de finalizar una compra.
 - **SC-006**: Todo el recorrido se puede completar en una pantalla de 360 px de ancho sin desplazamiento horizontal ni zoom.
 - **SC-007**: Los resultados de búsqueda y filtro aparecen sin espera perceptible (menos de 1 segundo) con un catálogo de hasta 200 prendas.
+- **SC-008**: En las cuatro páginas (catálogo, detalle, carrito, finalizar) no queda ningún elemento con el color principal anterior (vino/rosado), y todas las combinaciones de texto con el color principal cumplen el contraste de FR-024.
 
 ## Assumptions
 

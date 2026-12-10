@@ -37,6 +37,8 @@ GitHub Pages desde la raíz del repositorio usando solo rutas relativas.
 
 **Constraints**: Sin servidor ni base de datos; sin desplazamiento horizontal a 360 px; elementos tocables ≥ 44 × 44 px; texto ≥ 16 px; todo en español; rutas relativas (el sitio vive en un subdirectorio `/<repositorio>/` de GitHub Pages); funciona también abriendo `index.html` directamente
 
+**Paleta de color (FR-023, FR-024)**: definida solo en las variables `:root` de `css/estilos.css`. `--color-principal` beige `#d8c3a5` (fondo de encabezado, botones, categoría activa, talla elegida); `--color-principal-oscuro` `#c9ad84` (hover); `--color-principal-claro` `#f5efe6` (aviso de pago, hover de botones secundarios); `--color-sobre-principal` marrón `#3d2e1f` (texto sobre beige); `--color-principal-texto` tostado `#7a5a36` (enlaces, precios y bordes sobre blanco). Ningún selector usa colores principales escritos a mano: todo pasa por estas variables
+
 **Scale/Scope**: 4 páginas, 5 categorías, catálogo de ejemplo de ~20 prendas (diseñado para hasta 200), un único número de WhatsApp
 
 ## Constitution Check
@@ -50,6 +52,7 @@ GitHub Pages desde la raíz del repositorio usando solo rutas relativas.
 | III. Interfaz en español | `<html lang="es">`, todos los textos, `alt` y mensajes en español; precios con `Intl.NumberFormat('es-ES')` → "US$ 25,00"; errores del formulario dicen qué corregir | ✅ |
 | IV. Código para quien aprende | Carpetas planas (`css/`, `js/`, `datos/`, `img/`); un archivo JS por responsabilidad; funciones cortas con nombres completos y comentarios; sin módulos ni sintaxis rebuscada | ✅ |
 | V. Prueba manual en el navegador | [quickstart.md](./quickstart.md) con pasos por historia, en modo celular y escritorio, con revisión de consola sin errores | ✅ |
+| Accesibilidad del color | Texto sobre beige en marrón oscuro (≈ 7:1) y enlaces/precios en tostado sobre blanco (≈ 6:1), ambos ≥ 4,5:1; bordes de botones ≥ 3:1 (FR-024) | ✅ |
 | Restricción: datos sensibles | `localStorage` guarda solo líneas del carrito (prenda, talla, cantidad, precio). Nombre, teléfono y dirección solo existen en memoria mientras se arma el mensaje | ✅ |
 | Restricción: imágenes optimizadas | Íconos SVG por categoría (< 3 KB c/u). Guía para fotos reales: WebP/JPG ≤ 800 px de ancho y ≤ 150 KB, `loading="lazy"` | ✅ |
 
